@@ -1,9 +1,9 @@
 {
- "v": 4,
- "native": 3,
- "apkCode": 3,
+ "v": 5,
+ "native": 4,
+ "apkCode": 4,
  "apk": "masrufi.apk",
- "notes": "حفظ تلقائي لبياناتك على Google Drive واستعادتها على هاتف جديد",
+ "notes": "الحفظ في حساب Google بتسجيل الدخول",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "a2752692cb4649954a7842cc841ba6a5a4058f6ea108158ff8475b68a9cfa673"
+   "h": "39ffbb31c82a6794326f2504cd0081b697a8e26c70674db90a438d6f27b73115"
   },
   {
    "p": "lib/chart.umd.js",

@@ -18,12 +18,25 @@
 - لنقل بياناتك بين النسختين: من «الإعدادات» اختر «تنزيل نسخة احتياطية» في نسخة، ثم «استعادة نسخة» في الأخرى.
 - نزّل نسخة احتياطية بانتظام، لأن حذف التطبيق يحذف بياناته.
 
-## الحفظ على Google Drive (من الإصدار 1.2)
-- من «الإعدادات» ← «الحفظ على Google Drive» اضغط «ربط بـ Google Drive»، وفي منتقي الملفات اختر Google Drive ثم المجلد واحفظ.
-- بعدها تُحدَّث النسخة على Drive وحدها بعد كل تغيير (خلال ثوانٍ، وعند الخروج من التطبيق).
-- على هاتف جديد: ثبّت التطبيق، واضغط «لديك نسخة على Google Drive؟ استعدها» في شاشة البداية، واختر الملف `masrufi-backup.json` من Drive.
-- يعمل هذا عبر منتقي الملفات في أندرويد (Storage Access Framework) وتطبيق Google Drive المثبت على الهاتف، بدون مشروع Google Cloud. الكود في `DriveBackupPlugin.java`.
-- الملف نص JSON عادي في حسابك على Drive، غير مشفّر.
+## الحفظ في حساب Google (من الإصدار 1.3)
+- من «الإعدادات» ← «الحفظ في حساب Google» اضغط «تسجيل الدخول بحساب Google». بعدها تُحفظ بياناتك في حسابك بعد كل تغيير (خلال ثوانٍ، وعند الخروج من التطبيق).
+- النسخة تُحفظ في مجلد التطبيق المخفي داخل Google Drive (appDataFolder)، فلا تظهر بين ملفاتك ولا يقرأها تطبيق آخر. حجمها يظهر في Drive ← الإعدادات ← إدارة التطبيقات.
+- على هاتف جديد: ثبّت التطبيق واضغط «لديك نسخة في حساب Google؟ سجّل الدخول واستعدها».
+- يحتاج الهاتف خدمات Google Play.
+
+### الإعداد لمرة واحدة في Google Cloud
+Google لا يسمح لتطبيق بالدخول لحساب إلا إذا سُجّل التطبيق في مشروع على Google Cloud. هذا مجاني:
+1. افتح https://console.cloud.google.com وأنشئ مشروعاً جديداً (مثلاً Masrufi).
+2. APIs & Services ← Library ← ابحث عن Google Drive API ← Enable.
+3. Google Auth Platform ← Get started: اسم التطبيق «مصروفي»، بريدك، Audience = External، ثم Create.
+4. Audience ← Publish app (أو أضف بريدك في Test users).
+5. Data Access ← Add or remove scopes ← أضف `https://www.googleapis.com/auth/drive.appdata` ← Save.
+6. Clients ← Create client ← Application type = Android:
+   - Package name: `app.masrufi.personal`
+   - SHA-1: `CA:B7:E9:65:26:89:1D:EF:7F:5E:DE:8B:66:E8:72:BE:17:2C:E0:C7`
+   ثم Create.
+
+لا يحتاج التطبيق أي رقم من المشروع: Google يتعرف عليه من اسم الحزمة وبصمة مفتاح التوقيع. الكود في `GoogleDrivePlugin.java`.
 
 ## ما الذي يختلف عن نسخة Claude
 - التسجيل بالصوت يستخدم خدمة التعرف على الكلام في أندرويد (Google)، ثم يُفهم الكلام داخل التطبيق بدون إنترنت.

@@ -259,7 +259,7 @@ table.prev td:last-child{white-space:normal;max-width:220px}
     <header><h2>أهلاً بك في مصروفي</h2></header>
     <p style="margin:0 0 12px">اختر عملتك أولاً. بعدها أضف حساباتك البنكية من الإعدادات، ثم اضغط زر + لتسجيل أول مصروف.</p>
     <div class="bar"><select id="firstCur" aria-label="العملة"></select><button class="btn pri" id="firstOk">ابدأ</button></div>
-    <div class="acts" id="firstGd" hidden style="margin-top:10px"><button class="btn" id="gdRestoreFirst">لديك نسخة على Google Drive؟ استعدها</button></div>
+    <div class="acts" id="firstGd" hidden style="margin-top:10px"><button class="btn" id="gdRestoreFirst">لديك نسخة في حساب Google؟ سجّل الدخول واستعدها</button></div>
   </div>
   <div class="hero">
     <div class="read">
@@ -403,7 +403,7 @@ table.prev td:last-child{white-space:normal;max-width:220px}
     </div>
   </div>
   <div class="card" id="gdCard">
-    <header><h2>الحفظ على Google Drive</h2></header>
+    <header><h2>الحفظ في حساب Google</h2></header>
     <p id="gdInfo" style="margin:0 0 12px"></p>
     <div class="acts" id="gdActs"></div>
   </div>
@@ -1320,7 +1320,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=4;
+const APP_V=5;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
@@ -1441,7 +1441,8 @@ document.addEventListener('click',async e=>{
   saveSet();commit(tc);toast('حُذف الحساب');return}
  if(el.id==='gdLink'){gdLink();return}
  if(el.id==='gdNow'){gdWrite(true);return}
- if(el.id==='gdRestore'||el.id==='gdRestoreFirst'){gdRestore();return}
+ if(el.id==='gdRestoreFirst'){gdLink();return}
+ if(el.id==='gdRestore'){gdRestore();return}
  if(el.id==='gdUnlink'){gdUnlink();return}
  if(el.id==='bkOut'){const data=backupJSON();await saveFile(`masrufi-backup-${today()}.json`,data,'application/json');return}
  if(el.id==='bkIn'){$('#bkFile').click();return}
@@ -1502,59 +1503,87 @@ async function importJSON(txt){
  ALL=null;touched.forEach(saveMonth);saveSet();render();toast('تمت استعادة '+n+' عملية');return true
 }
 
-/* ---------- Google Drive (native): a backup file kept in the user's own Drive ---------- */
-const GD=()=>NATIVE&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable('DriveBackup')?window.Capacitor.Plugins.DriveBackup:null;
-const gdCfg=()=>ljson('gdrive')||{};
-const gdSet=o=>o?localStorageSet('gdrive',JSON.stringify(o)):localStorage.removeItem('masrufi.gdrive');
-const gdIsDrive=u=>/com\.google\.android\.apps\.docs/.test(u||'');
+/* ---------- Google account (native): backup in the hidden app folder of the user's Drive ---------- */
+const GD=()=>NATIVE&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable('GoogleDrive')?window.Capacitor.Plugins.GoogleDrive:null;
+const GAPI='https://www.googleapis.com/',GFILE='masrufi-backup.json';
+const gdCfg=()=>ljson('gacct')||{};
+const gdSet=o=>{try{o?localStorageSet('gacct',JSON.stringify(o)):localStorage.removeItem('masrufi.gacct')}catch{}};
+try{localStorage.removeItem('masrufi.gdrive')}catch{}
 let gdT=null,gdBusy=false,gdAgain=false;
 function backupJSON(){return JSON.stringify({app:'masrufi',v:1,exported:new Date().toISOString(),set:S.set,months:S.months})}
-function gdSchedule(){if(!GD()||!gdCfg().uri)return;clearTimeout(gdT);gdT=setTimeout(()=>gdWrite(false),4000)}
+function gErr(code){return Object.assign(new Error(code),{code})}
+async function gToken(interactive){try{return (await GD().authorize({interactive:!!interactive})).token}catch(e){throw gErr((e&&e.code)||'auth')}}
+// one Drive call; on 401 drops the cached token once and retries
+async function gFetch(path,opt,tok){
+ for(let i=0;i<2;i++){
+  let r;try{r=await fetch(GAPI+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tok},opt&&opt.headers)}))}catch{throw gErr('network')}
+  if(r.status===401&&i===0){await GD().clearToken({token:tok}).catch(()=>{});tok=await gToken(false);continue}
+  if(r.status===404)throw gErr('gone');
+  if(r.status===403){let why='';try{why=JSON.stringify(await r.json())}catch{}throw gErr(/accessNotConfigured|SERVICE_DISABLED|has not been used/.test(why)?'api_off':'denied')}
+  if(!r.ok)throw gErr('http'+r.status);
+  return r}
+ throw gErr('auth')}
+async function gFind(tok){const q=encodeURIComponent(`name='${GFILE}' and trashed=false`);const j=await (await gFetch(`drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=modifiedTime desc&fields=files(id,modifiedTime,size)`,{},tok)).json();return (j.files||[])[0]||null}
+async function gPut(tok,id,data){
+ if(id)return (await gFetch(`upload/drive/v3/files/${id}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:data},tok)).json();
+ const B='masrufi'+Date.now();
+ const body=`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:GFILE,parents:['appDataFolder'],mimeType:'application/json'})}\r\n--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${data}\r\n--${B}--`;
+ return (await gFetch('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body},tok)).json()}
+async function gEmail(tok){try{const j=await (await gFetch('drive/v3/about?fields=user(emailAddress)',{},tok)).json();return j.user&&j.user.emailAddress||''}catch{return''}}
+const gMsg=c=>({not_configured:'حساب Google غير مهيأ لهذا التطبيق بعد. أكمل خطوات الإعداد في Google Cloud ثم حاول مرة أخرى.',api_off:'خدمة Google Drive API غير مفعّلة في مشروعك على Google Cloud. فعّلها ثم حاول مرة أخرى.',no_play:'هذا الهاتف لا يحتوي خدمات Google Play، فلا يمكن ربط حساب Google.',network:'لا يوجد اتصال بالإنترنت، سأحاول لاحقاً.',consent:'انتهى إذن حساب Google، سجّل الدخول من جديد من الإعدادات.',auth:'تعذّر الدخول لحساب Google، سجّل الدخول من جديد من الإعدادات.',denied:'رفض Google الطلب، سجّل الدخول من جديد من الإعدادات.'}[c]||'تعذّر الحفظ في حساب Google الآن، سأحاول مع التغيير القادم.');
+function gdSchedule(){if(!GD()||!gdCfg().on)return;clearTimeout(gdT);gdT=setTimeout(()=>gdWrite(false),4000)}
 async function gdWrite(manual){
- clearTimeout(gdT);gdT=null;const c=gdCfg();if(!GD()||!c.uri)return false;
+ clearTimeout(gdT);gdT=null;const c=gdCfg();if(!GD()||!c.on)return false;
  if(gdBusy){gdAgain=true;return false}
  // never let an automatic save replace a backup with an empty app
  if(!manual&&!all().length&&c.last)return false;
  gdBusy=true;
- try{await GD().write({uri:c.uri,data:backupJSON()});const n=gdCfg();if(n.uri===c.uri){n.last=Date.now();n.err=null;gdSet(n)}if(manual)toast('حُفظت بياناتك على Google Drive');return true}
- catch(e){const code=(e&&e.code)||'io',n=gdCfg();if(n.uri===c.uri){n.err=code;gdSet(n)}
-  if(manual||!c.err)toast(code==='permission'||code==='gone'?'لم يعد التطبيق يصل لملف النسخة على Drive، اربطه من جديد من الإعدادات':'تعذّر الحفظ على Google Drive الآن، سأحاول مع التغيير القادم');return false}
+ try{const tok=await gToken(false);let id=c.fileId,r;
+  try{r=await gPut(tok,id,backupJSON())}catch(e){if(e.code!=='gone')throw e;id=null;r=await gPut(tok,null,backupJSON())}
+  const n=gdCfg();if(n.on){n.fileId=r.id||id;n.last=Date.now();n.err=null;gdSet(n)}
+  if(manual)toast('حُفظت بياناتك في حساب Google');return true}
+ catch(e){const code=(e&&e.code)||'io',n=gdCfg();if(n.on){n.err=code;gdSet(n)}if(manual||(!c.err&&code!=='network'))toast(gMsg(code));return false}
  finally{gdBusy=false;if(S.ready&&S.view==='prefs')rGd();if(gdAgain){gdAgain=false;gdSchedule()}}
 }
-async function gdPick(how){try{return await GD()[how](how==='create'?{name:'masrufi-backup.json'}:{})}catch(e){if(!e||e.code!=='cancelled')toast('تعذّر فتح منتقي الملفات');return null}}
+// sign in; restores the backup found in the account, then keeps saving to it
 async function gdLink(){
- if(!GD())return;const r=await gdPick('create');if(!r)return;
- if(r.writable===false){GD().release({uri:r.uri}).catch(()=>{});return toast('لا يمكن الحفظ في هذا المكان، اختر Google Drive')}
- if(!gdIsDrive(r.uri)&&!(await ask('الملف الذي اخترته ليس على Google Drive، فلن يبقى إذا بدّلت هاتفك. هل تريد الحفظ فيه رغم ذلك؟',[{t:'اختيار مكان آخر',v:0,cls:'pri'},{t:'نعم، احفظ فيه',v:1}]))){GD().release({uri:r.uri}).catch(()=>{});return gdLink()}
- const old=gdCfg();if(old.uri&&old.uri!==r.uri)GD().release({uri:old.uri}).catch(()=>{});
- gdSet({uri:r.uri,name:r.name||'masrufi-backup.json',last:0,err:null});
- if(await gdWrite(false))toast('تم الربط. ستُحفظ بياناتك على Drive بعد كل تغيير');rGd()
+ if(!GD()||gdBusy)return;let tok;
+ try{tok=await gToken(true)}catch(e){if(e.code!=='cancelled')toast(gMsg(e.code));return}
+ gdBusy=true;let f,txt=null,email='';
+ try{[f,email]=await Promise.all([gFind(tok),gEmail(tok)]);if(f)txt=await (await gFetch(`drive/v3/files/${f.id}?alt=media`,{},tok)).text()}
+ catch(e){toast(gMsg(e.code));return}finally{gdBusy=false}
+ const prev=gdCfg();
+ if(f&&txt&&!(prev.on&&prev.fileId===f.id)){
+  if(!(await importJSON(txt))){
+   // nothing on this phone to save: leave the account copy untouched
+   if(!all().length)return rGd();
+   if(!(await ask('لم تستعد النسخة الموجودة في حسابك. هل تريد استبدالها ببيانات هذا الهاتف؟',[{t:'نعم، استبدلها',v:1,cls:'red'},{t:'لا، لا تربط الحساب',v:0}])))return rGd();
+  }
+ }
+ gdSet({on:true,email,fileId:f?f.id:null,last:prev.on?prev.last:0,err:null});
+ if(await gdWrite(false))toast(email?`مرتبط بحساب ${email}. تُحفظ بياناتك فيه بعد كل تغيير`:'تم الربط. تُحفظ بياناتك في حساب Google بعد كل تغيير');
+ rGd()
 }
 async function gdRestore(){
- if(!GD())return;const r=await gdPick('open');if(!r)return;
- let txt;try{txt=(await GD().read({uri:r.uri})).data}catch{toast('تعذّر قراءة الملف، تأكد من الاتصال بالإنترنت');return}
- const c=gdCfg(),same=c.uri===r.uri;
- if(!(await importJSON(txt))){if(!same)GD().release({uri:r.uri}).catch(()=>{});return}
- if(same)return;
- const keep=r.writable!==false&&await ask(c.uri?'هل تريد أن يصير الحفظ التلقائي في هذا الملف بدل الملف الحالي؟':'هل تريد أن يستمر الحفظ التلقائي في هذا الملف على Drive؟',[{t:'نعم، احفظ فيه',v:1,cls:'pri'},{t:'لا',v:0}]);
- if(keep){if(c.uri)GD().release({uri:c.uri}).catch(()=>{});gdSet({uri:r.uri,name:r.name||'masrufi-backup.json',last:0,err:null});await gdWrite(true)}
- else GD().release({uri:r.uri}).catch(()=>{});
- if(S.view==='prefs')rGd()
+ if(!GD()||gdBusy)return;let tok;
+ try{tok=await gToken(true)}catch(e){if(e.code!=='cancelled')toast(gMsg(e.code));return}
+ let f,txt;try{f=await gFind(tok);if(!f)return toast('لا توجد نسخة محفوظة في حساب Google هذا');txt=await (await gFetch(`drive/v3/files/${f.id}?alt=media`,{},tok)).text()}catch(e){return toast(gMsg(e.code))}
+ await importJSON(txt)
 }
 async function gdUnlink(){
- const c=gdCfg();if(!c.uri)return;
- if(!(await ask('إيقاف الحفظ التلقائي على Google Drive؟ الملف الموجود على Drive يبقى كما هو.',[{t:'إيقاف',v:1,cls:'red'},{t:'إلغاء',v:0}])))return;
- clearTimeout(gdT);gdT=null;GD()&&GD().release({uri:c.uri}).catch(()=>{});gdSet(null);rGd();toast('أُوقف الحفظ على Drive')
+ const c=gdCfg();if(!c.on)return;
+ if(!(await ask('إيقاف الحفظ في حساب Google؟ النسخة الموجودة في حسابك تبقى كما هي.',[{t:'إيقاف',v:1,cls:'red'},{t:'إلغاء',v:0}])))return;
+ clearTimeout(gdT);gdT=null;gdSet(null);rGd();toast('أُوقف الحفظ في حساب Google')
 }
 function rGd(){
  const info=$('#gdInfo'),acts=$('#gdActs');if(!info)return;
- if(!GD()){info.textContent=NATIVE?'حدّث التطبيق لآخر إصدار حتى تستعمل الحفظ على Google Drive.':S.mode==='db'?'في نسخة الويب بياناتك محفوظة أصلاً في حسابك على Claude، وتظهر على أي جهاز تفتح منه هذه الصفحة. الحفظ على Google Drive يعمل في تطبيق أندرويد.':'الحفظ على Google Drive يعمل في تطبيق أندرويد. هنا نزّل نسخة احتياطية بانتظام.';acts.innerHTML='';return}
+ if(!GD()){info.textContent=NATIVE?'حدّث التطبيق لآخر إصدار حتى تحفظ بياناتك في حساب Google.':S.mode==='db'?'في نسخة الويب بياناتك محفوظة أصلاً في حسابك على Claude، وتظهر على أي جهاز تفتح منه هذه الصفحة. الحفظ في حساب Google يعمل في تطبيق أندرويد.':'الحفظ في حساب Google يعمل في تطبيق أندرويد. هنا نزّل نسخة احتياطية بانتظام.';acts.innerHTML='';return}
  const c=gdCfg();
- if(!c.uri){info.textContent='احفظ بياناتك في حسابك على Google Drive، وتتحدث النسخة وحدها بعد كل تغيير. إذا بدّلت هاتفك ثبّت التطبيق واضغط «استعادة من Drive». عند فتح منتقي الملفات اختر Google Drive من القائمة الجانبية.';
-  acts.innerHTML='<button class="btn pri" id="gdLink">ربط بـ Google Drive</button><button class="btn" id="gdRestore">استعادة من Drive</button>';return}
- const t=c.last?new Date(c.last):null;
- info.textContent=`يُحفظ تلقائياً في الملف «${c.name}»${gdIsDrive(c.uri)?' على Google Drive':' (ليس على Google Drive)'}. `+(t?`آخر حفظ: ${dLbl(ymd(t))} ${t.toTimeString().slice(0,5)}.`:'لم يُحفظ بعد.')+(c.err?(c.err==='permission'||c.err==='gone'?' ⚠ لا يصل التطبيق للملف، اربطه من جديد.':' ⚠ فشلت آخر محاولة حفظ، سيعيد المحاولة مع التغيير القادم.'):'');
- acts.innerHTML='<button class="btn pri" id="gdNow">احفظ الآن</button><button class="btn" id="gdRestore">استعادة من Drive</button>'+(c.err==='permission'||c.err==='gone'?'<button class="btn" id="gdLink">ربط من جديد</button>':'')+'<button class="btn" id="gdUnlink" style="color:var(--red)">إيقاف الحفظ</button>';
+ if(!c.on){info.textContent='سجّل الدخول بحساب Google مرة واحدة، وبعدها تُحفظ بياناتك في حسابك تلقائياً بعد كل تغيير. إذا بدّلت هاتفك، ثبّت التطبيق وسجّل الدخول بنفس الحساب فترجع بياناتك.';
+  acts.innerHTML='<button class="btn pri" id="gdLink">تسجيل الدخول بحساب Google</button>';return}
+ const t=c.last?new Date(c.last):null,reauth=['consent','auth','denied'].includes(c.err);
+ info.textContent=(c.email?`مرتبط بحساب ${c.email}. `:'مرتبط بحساب Google. ')+'تُحفظ بياناتك فيه بعد كل تغيير. '+(t?`آخر حفظ: ${dLbl(ymd(t))} ${t.toTimeString().slice(0,5)}.`:'لم يُحفظ بعد.')+(c.err?' ⚠ '+gMsg(c.err):'');
+ acts.innerHTML='<button class="btn pri" id="gdNow">احفظ الآن</button><button class="btn" id="gdRestore">استعادة من Google</button>'+(reauth?'<button class="btn" id="gdLink">تسجيل الدخول من جديد</button>':'')+'<button class="btn" id="gdUnlink" style="color:var(--red)">إيقاف الحفظ</button>';
 }
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.view==='home'||S.view==='reports')for(const k in charts)charts[k]?.resize()},200)});
 
