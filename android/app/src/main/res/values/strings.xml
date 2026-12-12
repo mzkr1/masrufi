@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">مصروفي</string>
-    <string name="title_activity_main">مصروفي</string>
+    <string name="app_name">Masrufi</string>
+    <string name="title_activity_main">Masrufi</string>
     <string name="package_name">app.masrufi.personal</string>
     <string name="custom_url_scheme">app.masrufi.personal</string>
 </resources>

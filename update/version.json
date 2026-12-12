@@ -1,9 +1,9 @@
 {
- "v": 6,
- "native": 4,
- "apkCode": 4,
+ "v": 7,
+ "native": 5,
+ "apkCode": 5,
  "apk": "masrufi.apk",
- "notes": "رسالة توضح سبب فشل تسجيل الدخول بحساب Google",
+ "notes": "تصميم جديد بالأخضر والذهبي، أيقونة جديدة، اسم Masrufi، ودعم اللغات: العربية والإنجليزية والكردية والتركية",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "c8162a899c9b06be01c9347def1d2b39d8fd22d33e9a3fa2ba3fdabc6c582d97"
+   "h": "3e2f821e5f27f133c6fc96852595875a1b1a09a449dfd92ada8adb28378ecf23"
   },
   {
    "p": "lib/chart.umd.js",

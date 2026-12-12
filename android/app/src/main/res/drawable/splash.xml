@@ -1,6 +1,4 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><color android:color="#0B0D0F"/></item>
-    <item android:gravity="center" android:width="40dp" android:height="40dp">
-        <shape android:shape="rectangle"><solid android:color="#E8251A"/><corners android:radius="10dp"/></shape>
-    </item>
+    <item><color android:color="#0B3D2E"/></item>
+    <item android:gravity="center" android:width="104dp" android:height="104dp" android:drawable="@drawable/ic_logo"/>
 </layer-list>
