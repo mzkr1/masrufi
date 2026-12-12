@@ -1,9 +1,9 @@
 {
- "v": 7,
+ "v": 8,
  "native": 5,
  "apkCode": 5,
  "apk": "masrufi.apk",
- "notes": "تصميم جديد بالأخضر والذهبي، أيقونة جديدة، اسم Masrufi، ودعم اللغات: العربية والإنجليزية والكردية والتركية",
+ "notes": "ثيمات جديدة: اختر ألوان التطبيق من الإعدادات (زمردي، بنفسجي، أزرق بحري، مرجاني، أسود وذهبي)",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3e2f821e5f27f133c6fc96852595875a1b1a09a449dfd92ada8adb28378ecf23"
+   "h": "3a4d2477fc5aff65ee0b71dc39c8057b7d0167fe9f8db37a426b0e6e210575e2"
   },
   {
    "p": "lib/chart.umd.js",
