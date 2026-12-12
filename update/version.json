@@ -1,9 +1,9 @@
 {
- "v": 8,
+ "v": 9,
  "native": 5,
  "apkCode": 5,
  "apk": "masrufi.apk",
- "notes": "ثيمات جديدة: اختر ألوان التطبيق من الإعدادات (زمردي، بنفسجي، أزرق بحري، مرجاني، أسود وذهبي)",
+ "notes": "تحديد أكثر من عملية: اضغط مطولاً على أي عملية أو زر «تحديد»، ثم احذف المحدد مرة وحدة",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3a4d2477fc5aff65ee0b71dc39c8057b7d0167fe9f8db37a426b0e6e210575e2"
+   "h": "96e872977bb73c0c79e78aff84e37969989fabeb8da52f76ae6dc7995ae7e0d0"
   },
   {
    "p": "lib/chart.umd.js",
