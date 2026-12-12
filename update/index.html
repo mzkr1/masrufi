@@ -1320,7 +1320,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=5;
+const APP_V=6;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
@@ -1512,7 +1512,7 @@ try{localStorage.removeItem('masrufi.gdrive')}catch{}
 let gdT=null,gdBusy=false,gdAgain=false;
 function backupJSON(){return JSON.stringify({app:'masrufi',v:1,exported:new Date().toISOString(),set:S.set,months:S.months})}
 function gErr(code){return Object.assign(new Error(code),{code})}
-async function gToken(interactive){try{return (await GD().authorize({interactive:!!interactive})).token}catch(e){throw gErr((e&&e.code)||'auth')}}
+async function gToken(interactive){try{return (await GD().authorize({interactive:!!interactive})).token}catch(e){const x=gErr((e&&e.code)||'auth');x.status=e&&e.data&&e.data.status;x.detail=e&&e.message;throw x}}
 // one Drive call; on 401 drops the cached token once and retries
 async function gFetch(path,opt,tok){
  for(let i=0;i<2;i++){
@@ -1530,7 +1530,7 @@ async function gPut(tok,id,data){
  const body=`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:GFILE,parents:['appDataFolder'],mimeType:'application/json'})}\r\n--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${data}\r\n--${B}--`;
  return (await gFetch('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body},tok)).json()}
 async function gEmail(tok){try{const j=await (await gFetch('drive/v3/about?fields=user(emailAddress)',{},tok)).json();return j.user&&j.user.emailAddress||''}catch{return''}}
-const gMsg=c=>({not_configured:'حساب Google غير مهيأ لهذا التطبيق بعد. أكمل خطوات الإعداد في Google Cloud ثم حاول مرة أخرى.',api_off:'خدمة Google Drive API غير مفعّلة في مشروعك على Google Cloud. فعّلها ثم حاول مرة أخرى.',no_play:'هذا الهاتف لا يحتوي خدمات Google Play، فلا يمكن ربط حساب Google.',network:'لا يوجد اتصال بالإنترنت، سأحاول لاحقاً.',consent:'انتهى إذن حساب Google، سجّل الدخول من جديد من الإعدادات.',auth:'تعذّر الدخول لحساب Google، سجّل الدخول من جديد من الإعدادات.',denied:'رفض Google الطلب، سجّل الدخول من جديد من الإعدادات.'}[c]||'تعذّر الحفظ في حساب Google الآن، سأحاول مع التغيير القادم.');
+const gMsg=(c,e)=>({cancelled:'لم يكتمل تسجيل الدخول. إذا لم تظهر نافذة اختيار الحساب، أو ظهرت رسالة خطأ من Google، فإعداد Google Cloud لم يكتمل بعد.',not_configured:'حساب Google غير مهيأ لهذا التطبيق بعد. أكمل خطوات الإعداد في Google Cloud ثم حاول مرة أخرى.',api_off:'خدمة Google Drive API غير مفعّلة في مشروعك على Google Cloud. فعّلها ثم حاول مرة أخرى.',no_play:'هذا الهاتف لا يحتوي خدمات Google Play، فلا يمكن ربط حساب Google.',network:'لا يوجد اتصال بالإنترنت، سأحاول لاحقاً.',consent:'انتهى إذن حساب Google، سجّل الدخول من جديد من الإعدادات.',auth:'تعذّر الدخول لحساب Google، سجّل الدخول من جديد من الإعدادات.',denied:'رفض Google الطلب، سجّل الدخول من جديد من الإعدادات.'}[c]||'تعذّر الحفظ في حساب Google الآن، سأحاول مع التغيير القادم.')+(e&&e.status?` (رمز ${e.status})`:'');
 function gdSchedule(){if(!GD()||!gdCfg().on)return;clearTimeout(gdT);gdT=setTimeout(()=>gdWrite(false),4000)}
 async function gdWrite(manual){
  clearTimeout(gdT);gdT=null;const c=gdCfg();if(!GD()||!c.on)return false;
@@ -1548,7 +1548,7 @@ async function gdWrite(manual){
 // sign in; restores the backup found in the account, then keeps saving to it
 async function gdLink(){
  if(!GD()||gdBusy)return;let tok;
- try{tok=await gToken(true)}catch(e){if(e.code!=='cancelled')toast(gMsg(e.code));return}
+ try{tok=await gToken(true)}catch(e){ask(gMsg(e.code,e),[{t:'حسناً',v:1,cls:'pri'}]);return}
  gdBusy=true;let f,txt=null,email='';
  try{[f,email]=await Promise.all([gFind(tok),gEmail(tok)]);if(f)txt=await (await gFetch(`drive/v3/files/${f.id}?alt=media`,{},tok)).text()}
  catch(e){toast(gMsg(e.code));return}finally{gdBusy=false}
@@ -1566,7 +1566,7 @@ async function gdLink(){
 }
 async function gdRestore(){
  if(!GD()||gdBusy)return;let tok;
- try{tok=await gToken(true)}catch(e){if(e.code!=='cancelled')toast(gMsg(e.code));return}
+ try{tok=await gToken(true)}catch(e){ask(gMsg(e.code,e),[{t:'حسناً',v:1,cls:'pri'}]);return}
  let f,txt;try{f=await gFind(tok);if(!f)return toast('لا توجد نسخة محفوظة في حساب Google هذا');txt=await (await gFetch(`drive/v3/files/${f.id}?alt=media`,{},tok)).text()}catch(e){return toast(gMsg(e.code))}
  await importJSON(txt)
 }
