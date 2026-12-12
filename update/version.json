@@ -1,0 +1,69 @@
+{
+ "v": 3,
+ "native": 2,
+ "apkCode": 2,
+ "apk": "masrufi.apk",
+ "notes": "ادخار، تذكيرات، استيراد من تطبيقات أخرى",
+ "files": [
+  {
+   "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+   "h": "6010e7fd0dce5d527583951750728cbe3c895efbd16aa0f809ab8c824878c9d8"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2",
+   "h": "90aef64fea9794f232332e907d45810ab268d1a11721340025eba2a2cdb36d5c"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2",
+   "h": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2",
+   "h": "04c730b4292731ccedadd5bd80756124364ae4923895145d9cd7b1f28e443de1"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
+   "h": "9ed8dcb02e6c7246de4c120295fafa39a7bb73085f4951a4524a07dc911069f2"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-latin-500-normal.woff2",
+   "h": "be6a3b2e37f3ad67aa822a55ce356d28c416331c97530a1ec076c2118240ca2d"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
+   "h": "63f4757271e403f7baec0862f284ffaa4560ea6096ba9fe8bc6e585ca656e724"
+  },
+  {
+   "p": "fonts/ibm-plex-sans-arabic-latin-700-normal.woff2",
+   "h": "ae2d59f91ecf9f7ed279e4a1fc1a9da8170fb0ce5b9152917a8f759033f5777c"
+  },
+  {
+   "p": "fonts/inter-tight-latin-500-normal.woff2",
+   "h": "6c0019f88d5bc179f2c972998ed8c14e779254566da9081c5e29f364a0a0aeb6"
+  },
+  {
+   "p": "fonts/inter-tight-latin-600-normal.woff2",
+   "h": "db1a039d03ed646ef6a899f9ff92bf2f6fe382a49f1b0992066e85caf88b5be9"
+  },
+  {
+   "p": "fonts/inter-tight-latin-700-normal.woff2",
+   "h": "9c4f02f38678f2628292d66c4f7a1a6a06af7ffac4d279359b09074e7d0f1fe0"
+  },
+  {
+   "p": "fonts.css",
+   "h": "a70e1043769a0ac9b1fa3d10c52ac987861f9f7befe1ad9d225109e9b5a9ceb7"
+  },
+  {
+   "p": "index.html",
+   "h": "45928d83b6984cf49bba2b645dfa82be5e8f60aa542c9c7bba725f7e9d23739a"
+  },
+  {
+   "p": "lib/chart.umd.js",
+   "h": "7d1d695f6f0837c5e13dbda1b4935096bd75dd5de766104b0585a41dce46a67b"
+  },
+  {
+   "p": "lib/xlsx.full.min.js",
+   "h": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "masrufi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/prepare-www.js && cap sync android",
+    "build:apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "publish-update": "node scripts/publish-update.js"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "chart.js": "^4.4.1",
+    "xlsx": "^0.18.5"
+  }
+}
