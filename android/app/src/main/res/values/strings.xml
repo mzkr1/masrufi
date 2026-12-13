@@ -4,4 +4,5 @@
     <string name="title_activity_main">Masrufi</string>
     <string name="package_name">app.masrufi.personal</string>
     <string name="custom_url_scheme">app.masrufi.personal</string>
+    <string name="widget_desc">Spending today and this month, with a button to add an expense</string>
 </resources>

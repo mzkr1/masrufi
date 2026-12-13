@@ -1,9 +1,9 @@
 {
- "v": 10,
+ "v": 11,
  "native": 5,
- "apkCode": 5,
+ "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "Debts with unknown start dates; clearer payment dates in Arabic",
+ "notes": "Masrufi 1.5: home-screen widget, app icon follows the theme, goals linked to savings, budget alerts, new settings",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3089163469922837e211b56501c477a79779ab84f19850c0f1a9ba7885fdafd2"
+   "h": "817a843c06e0bef217fb5509ba1796b483d3737f2ad4f129d5314e04947b29ba"
   },
   {
    "p": "lib/chart.umd.js",
