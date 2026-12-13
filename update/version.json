@@ -1,9 +1,9 @@
 {
- "v": 12,
+ "v": 13,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "Centered category icons; switchable chart types",
+ "notes": "Same layout as Arabic in all languages; layout fixes",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "dc13ab8d1a01ffac22f5b72452490eb709c61ae7ddae29a853b8842ed0f98c6d"
+   "h": "4064799c81e6bd3dc80d5befbf527bcb4e1665ef3bb7ed7ec3261fa70de5df85"
   },
   {
    "p": "lib/chart.umd.js",
