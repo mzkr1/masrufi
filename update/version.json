@@ -1,9 +1,9 @@
 {
- "v": 9,
+ "v": 10,
  "native": 5,
  "apkCode": 5,
  "apk": "masrufi.apk",
- "notes": "تحديد أكثر من عملية: اضغط مطولاً على أي عملية أو زر «تحديد»، ثم احذف المحدد مرة وحدة",
+ "notes": "Debts with unknown start dates; clearer payment dates in Arabic",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "96e872977bb73c0c79e78aff84e37969989fabeb8da52f76ae6dc7995ae7e0d0"
+   "h": "3089163469922837e211b56501c477a79779ab84f19850c0f1a9ba7885fdafd2"
   },
   {
    "p": "lib/chart.umd.js",
