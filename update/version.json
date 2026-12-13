@@ -1,9 +1,9 @@
 {
- "v": 23,
+ "v": 24,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "ترتيب خانة المبلغ: الرقم بالنص وما يلصق بالحافة",
+ "notes": "عرض تحديث التطبيق 1.6 لأيقونات الألوان الجديدة",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "475296d4683e28d0fccb39cdb0149506f0323f552da0312d640b4e50b6113dc7"
+   "h": "a0355871091bf43bf7d2d8a642cea27e996b6e8998ac79e976560c34efa4d81e"
   },
   {
    "p": "lib/chart.umd.js",
