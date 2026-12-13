@@ -1,9 +1,9 @@
 {
- "v": 17,
+ "v": 18,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "وضع فاتح وداكن + ألوان جديدة",
+ "notes": "نسخة الآيفون",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "5d46a07d4613f76876602c18503da69b5aae85e5b69e033f7f2efa0e66315769"
+   "h": "52e579cb91b5cbb5cd9e876661345085e67a9c5cd57e465478ac360cbddda437"
   },
   {
    "p": "lib/chart.umd.js",

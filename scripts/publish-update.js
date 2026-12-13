@@ -26,3 +26,4 @@ const notes = process.argv.slice(2).join(' ');
 const manifest = { v, native: cfg.minNative || 1, apkCode, apk: 'masrufi.apk', notes, files };
 fs.writeFileSync(path.join(out, 'version.json'), JSON.stringify(manifest, null, 1) + '\n');
 console.log(`update/ ready: page v${v}, needs app build ${manifest.native}, apk build ${apkCode}, ${files.length} files`);
+require('./build-pwa.js');

@@ -904,6 +904,8 @@ function langDefaults(){
  return ch}
 const $=s=>document.querySelector(s);
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+/* the iPhone (home-screen web app) build carries a manifest link and its own copies of the libraries */
+const PWA=!NATIVE&&!!document.querySelector('link[rel=manifest]');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1081,7 +1083,7 @@ async function start(){
 }
 
 /* ---------- libs ---------- */
-const LIBS=NATIVE?{chart:'lib/chart.umd.js',xlsx:'lib/xlsx.full.min.js'}:{chart:'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'};
+const LIBS=NATIVE||PWA?{chart:'lib/chart.umd.js',xlsx:'lib/xlsx.full.min.js'}:{chart:'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'};
 const libP={};
 function lib(k){return libP[k]||(libP[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIBS[k];s.onload=()=>ok(k==='chart'?window.Chart:window.XLSX);s.onerror=()=>{delete libP[k];no(new Error('lib'))};document.head.append(s)}))}
 
@@ -1366,6 +1368,7 @@ async function saveFile(name,data,mime){
  if(dl){try{await dl.save({filename:name,data});toast(_t("تم حفظ الملف"))}catch(e){const c=e&&e.code;
   toast(c==='declined'?_t("أُلغي التحميل"):c==='host_unavailable'?_t("تطبيق Claude على هذا الجهاز لا يحفظ الملفات. افتح الصفحة في متصفح Chrome ثم حمّل الملف."):c==='rate_limited'?_t("انتظر قليلاً ثم حاول مرة أخرى"):_t("تعذّر حفظ الملف هنا. جرّب فتح الصفحة في المتصفح."))}return}
  if(window.claude){toast(_t("التحميل غير متاح في هذا العرض. افتح الصفحة في المتصفح."));return}
+ if(PWA&&navigator.canShare){try{const f=new File([data],name,{type:mime});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}}
  const url=URL.createObjectURL(new Blob([data],{type:mime}));const el=document.createElement('a');el.href=url;el.download=name;document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast(_t("تم تنزيل الملف"));
 }
 
@@ -1806,7 +1809,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=17;
+const APP_V=18;
 const UPD_BASE='__UPDATE_BASE__';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
