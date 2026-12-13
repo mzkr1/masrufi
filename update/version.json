@@ -1,9 +1,9 @@
 {
- "v": 15,
+ "v": 16,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "الجديدة فوك + ربط المصاريف بالأهداف",
+ "notes": "الفئات بقائمة منسدلة + أيقونات للفئات وصورة من الجهاز",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "fdef5ec86c82df152e470dcfc83e95042092ee7dc1a1c96a64ff5be242fab665"
+   "h": "d19215c8c2b56c330b5b289572b44c865130c8663230d70052ce8dbdbe19f428"
   },
   {
    "p": "lib/chart.umd.js",
