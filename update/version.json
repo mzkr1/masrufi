@@ -1,9 +1,9 @@
 {
- "v": 20,
+ "v": 21,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "تطبيق 1.6: أيقونة التطبيق تتغير ويا الألوان الثمانية",
+ "notes": "حذف العمليات بالسحب أو من زر سلة المهملات، وفواصل الآلاف في حقول المبالغ",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "a58f01ea6a191f2957b3e3c9fbbf247ac154fe36e631b5eab7053e5d4e21a26f"
+   "h": "77ecbae15e70d71693abe63155b9f78a013176bcf73b474972264c4425e16654"
   },
   {
    "p": "lib/chart.umd.js",
