@@ -19,7 +19,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "AppIcon")
 public class AppIconPlugin extends Plugin {
 
-    static final String[] SKINS = {"emerald", "purple", "ocean", "coral", "gold"};
+    static final String[] SKINS = {"emerald", "purple", "ocean", "coral", "gold", "rose", "graphite", "coffee"};
     private static final String PREFS = "masrufi_icon";
 
     @PluginMethod

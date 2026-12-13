@@ -1,9 +1,9 @@
 {
- "v": 19,
+ "v": 20,
  "native": 5,
- "apkCode": 6,
+ "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "إصلاح الألوان بمتصفح Chrome",
+ "notes": "تطبيق 1.6: أيقونة التطبيق تتغير ويا الألوان الثمانية",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "efe59fc9a95092abafce5190c338c832833e691868b690f3f777527e5a8a81e3"
+   "h": "a58f01ea6a191f2957b3e3c9fbbf247ac154fe36e631b5eab7053e5d4e21a26f"
   },
   {
    "p": "lib/chart.umd.js",

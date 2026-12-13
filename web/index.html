@@ -881,8 +881,8 @@ const _t=(k,...a)=>{const s=LI>=0&&I18N[k]&&I18N[k][LI]||k;return a.length?s.rep
 const trIn=(l,k)=>{const i=['en','ckb','tr'].indexOf(l);return i>=0&&I18N[k]&&I18N[k][i]||k};
 document.documentElement.lang=LANG;document.documentElement.dir='rtl';document.documentElement.classList.toggle('xl',!RTL);
 const SKINS={emerald:'#0b3d2e',purple:'#1c1240',ocean:'#08213d',coral:'#3a0f1e',gold:'#0b0b0d',rose:'#3d0a24',graphite:'#15181d',coffee:'#24150c'};
-/* the APK ships launcher icons and widget styles only for these five */
-const NSK=['emerald','purple','ocean','coral','gold'],nSkin=()=>NSK.includes(SKIN)?SKIN:'emerald';
+/* launcher icons and widget styles the installed APK has: build 7 (1.6) added the last three */
+const NSK=['emerald','purple','ocean','coral','gold'],NSK7=['rose','graphite','coffee'],nSkin=()=>NSK.includes(SKIN)?SKIN:'emerald';
 /* the color-scheme meta also stops Chrome's automatic dark mode for websites from recoloring the app */
 function applyMode(m){if(m!=='light'&&m!=='dark')m='auto';{const cm=document.querySelector('meta[name=color-scheme]');if(cm)cm.content=m==='dark'?'only dark':'light dark'}if(m==='auto')document.documentElement.removeAttribute('data-mode');else document.documentElement.dataset.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))}
 let MODE=(()=>{try{return localStorage.getItem('masrufi.mode')||'auto'}catch{return'auto'}})();applyMode(MODE);
@@ -1052,15 +1052,16 @@ function fixTs(){const lim=Date.now()+60000,td=today(),bad=[];for(const k in S.m
 function becomeReady(){if(S.ready)return;S.ready=true;fixTs();$('#loading').hidden=true;$('#fab').hidden=false;let lc=0;try{lc=+sessionStorage.getItem('masrufi.langChanged')||0;sessionStorage.removeItem('masrufi.langChanged')}catch{}if(lc&&Date.now()-lc<15000){if(langDefaults()){saveSet();ALL=null}}else if(S.set.pin)lockShow('unlock');route();lib('xlsx').catch(()=>{});initAI();setTimeout(()=>checkUpdate(false),1500);nativeExtras()}
 /* ---------- home-screen widget and themed launcher icon (APK 1.5+) ---------- */
 const plug=n=>NATIVE&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable(n)?window.Capacitor.Plugins[n]:null;
-const WFG={emerald:'FF0B3D2E',purple:'FF1C1240',ocean:'FF08213D',coral:'FF3A0F1E',gold:'FF0B0B0D'};
+const WFG={emerald:'FF0B3D2E',purple:'FF1C1240',ocean:'FF08213D',coral:'FF3A0F1E',gold:'FF0B0B0D',rose:'FF3D0A24',graphite:'FF15181D',coffee:'FF24150C'};
 let HWlast='';
 function pushWidget(){const P=plug('HomeWidget');if(!P||!S.ready)return;const T=today(),mk=T.slice(0,7),L=all();
  const d={title:'Masrufi',todayLbl:_t("مصاريف اليوم"),monthLbl:_t("مصاريف الشهر"),addLbl:_t("إضافة مصروف"),today:fmt(tot(L,'e',T,T)),month:fmt(tot(L,'e',mk+'-01',mk+'-31')),zero:fmt(0),date:T,skin:nSkin(),addFg:WFG[nSkin()],rtl:RTL};
  const k=JSON.stringify(d);if(k===HWlast)return;HWlast=k;P.update(d).catch(()=>{HWlast=''})}
 const iconSync=()=>{try{return localStorage.getItem('masrufi.iconSync')!=='0'}catch{return true}};
-function syncIcon(){const P=plug('AppIcon');if(P)P.set({name:iconSync()?nSkin():'emerald'}).catch(()=>{})}
+function syncIcon(){const P=plug('AppIcon');if(P)P.set({name:iconSync()?nSkin():'emerald'}).catch(()=>P.set({name:'emerald'}).catch(()=>{}))}
+function nativeSkins(){const A=plug('App');if(A&&A.getInfo)A.getInfo().then(i=>{if(+i.build>=7&&!NSK.includes('rose')){NSK.push(...NSK7);syncIcon();pushWidget()}}).catch(()=>{})}
 function widgetAdd(){if(!S.ready)return;$('#sheet').hidden||closeSheet();if(S.view!=='home')location.hash='#home';setTimeout(()=>openSheet(null,'e'),80)}
-function nativeExtras(){const H=plug('HomeWidget');if(H){try{H.addListener('add',widgetAdd)}catch{}H.pending().then(r=>{if(r&&r.add)widgetAdd()}).catch(()=>{})}syncIcon();pushWidget()}
+function nativeExtras(){const H=plug('HomeWidget');if(H){try{H.addListener('add',widgetAdd)}catch{}H.pending().then(r=>{if(r&&r.add)widgetAdd()}).catch(()=>{})}syncIcon();pushWidget();nativeSkins()}
 function startLocal(note){S.mode='local';lsLoad();status(false,note||_t("محفوظ على هذا الجهاز"));becomeReady();render()}
 async function start(){
  if(!window.claude||typeof window.claude.use!=='function'){startLocal();return}
@@ -1811,7 +1812,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=19;
+const APP_V=20;
 const UPD_BASE='__UPDATE_BASE__';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
