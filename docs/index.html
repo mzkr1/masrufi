@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Masrufi</title>
 <meta name="claude:search" content="Personal expense and income tracker in Arabic (right-to-left) for daily, monthly and yearly spending. You log expenses and income by category across several bank accounts, cash and cards with transfers between them, type or speak an entry in plain words or photograph a receipt and Claude fills it in, track money you lent or borrowed with due dates, lock the app with a PIN, import bank statements from Excel or CSV, set monthly and per-category budgets, recurring bills and savings goals, see charts of spending over time and by category, and export any date range to an Excel workbook. Steel-grey and black control-room look with a red accent, built for a phone. Also called a budget app, money manager or spending log.">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3d2e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -22,7 +23,7 @@
 --br:light-dark(#0e9f70,#3ee0a8);--brd:light-dark(#0b6b4c,#3ee0a8);--gold:#f2b705;--goldd:light-dark(#9a6b00,#ffd54a);
 --hero:#0b3d2e;--heroink:#f2fbf7;--h1:#0b3d2e;--h2:#0f5a42;--h3:#127f5c;--a1:#3ee0a8;--a2:#0e9f70;--glow:#1b9b70;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1);--sans:'IBM Plex Sans Arabic',system-ui,sans-serif;--num:'Inter Tight','IBM Plex Sans Arabic',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:only light}:root[data-mode=dark]{color-scheme:only dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -887,7 +888,8 @@ document.documentElement.lang=LANG;document.documentElement.dir='rtl';document.d
 const SKINS={emerald:'#0b3d2e',purple:'#1c1240',ocean:'#08213d',coral:'#3a0f1e',gold:'#0b0b0d',rose:'#3d0a24',graphite:'#15181d',coffee:'#24150c'};
 /* the APK ships launcher icons and widget styles only for these five */
 const NSK=['emerald','purple','ocean','coral','gold'],nSkin=()=>NSK.includes(SKIN)?SKIN:'emerald';
-function applyMode(m){if(m!=='light'&&m!=='dark')m='auto';if(m==='auto')document.documentElement.removeAttribute('data-mode');else document.documentElement.dataset.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))}
+/* the color-scheme meta also stops Chrome's automatic dark mode for websites from recoloring the app */
+function applyMode(m){if(m!=='light'&&m!=='dark')m='auto';{const cm=document.querySelector('meta[name=color-scheme]');if(cm)cm.content=m==='dark'?'only dark':'light dark'}if(m==='auto')document.documentElement.removeAttribute('data-mode');else document.documentElement.dataset.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)))}
 let MODE=(()=>{try{return localStorage.getItem('masrufi.mode')||'auto'}catch{return'auto'}})();applyMode(MODE);
 function applySkin(k){if(!SKINS[k])k='emerald';if(k==='emerald')document.documentElement.removeAttribute('data-skin');else document.documentElement.dataset.skin=k;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKINS[k];document.querySelectorAll('[data-skin]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',String(b.dataset.skin===k)))}
 let SKIN=(()=>{try{return localStorage.getItem('masrufi.skin')||'emerald'}catch{return'emerald'}})();applySkin(SKIN);
@@ -1814,7 +1816,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=18;
+const APP_V=19;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;

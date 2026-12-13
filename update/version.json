@@ -1,9 +1,9 @@
 {
- "v": 18,
+ "v": 19,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "نسخة الآيفون",
+ "notes": "إصلاح الألوان بمتصفح Chrome",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "52e579cb91b5cbb5cd9e876661345085e67a9c5cd57e465478ac360cbddda437"
+   "h": "efe59fc9a95092abafce5190c338c832833e691868b690f3f777527e5a8a81e3"
   },
   {
    "p": "lib/chart.umd.js",
