@@ -1,9 +1,9 @@
 {
- "v": 29,
+ "v": 30,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "تجميل أزرار الحسابات والأهداف",
+ "notes": "إلغاء اقتراحات الملاحظة",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "fddc74b704429dd4f1fbd95a5030d5f7e740e16e5656c8fbb1e0ea4c0e753182"
+   "h": "3be64323307d4944fb81b97e53cbf86c50739b6666c3d58138a83cf3e8ee55c4"
   },
   {
    "p": "lib/chart.umd.js",
