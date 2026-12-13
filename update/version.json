@@ -1,9 +1,9 @@
 {
- "v": 11,
+ "v": 12,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "Masrufi 1.5: home-screen widget, app icon follows the theme, goals linked to savings, budget alerts, new settings",
+ "notes": "Centered category icons; switchable chart types",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "817a843c06e0bef217fb5509ba1796b483d3737f2ad4f129d5314e04947b29ba"
+   "h": "dc13ab8d1a01ffac22f5b72452490eb709c61ae7ddae29a853b8842ed0f98c6d"
   },
   {
    "p": "lib/chart.umd.js",
