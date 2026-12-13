@@ -1,9 +1,9 @@
 {
- "v": 25,
+ "v": 26,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "خانة «صافي الشهر» أوضح: تبين الدخل والصرف",
+ "notes": "تبسيط خانة صافي الشهر",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "c4b20f5bed64717d96b581273c95e3588296a4091bba3be5ea541af0bb60e244"
+   "h": "262c21f27cad208bcbc3ade0f58e49617c8fc452313d109115d3926ddb078361"
   },
   {
    "p": "lib/chart.umd.js",

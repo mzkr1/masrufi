@@ -531,7 +531,7 @@ html.xl :is(.tx,.r,.ac,.dname,table.prev th,table.prev td,.prow,input,textarea,s
       <div class="strip"><span>هذه السنة</span><b class="num e" id="hYear">0</b></div>
       <div class="strip"><span>دخل الشهر</span><b class="num i" id="hInc">0</b></div>
       <div class="strip"><span>ادّخرت هذا الشهر</span><b class="num sv" id="hSave">0</b></div>
-      <div class="strip"><span id="hNetL">صافي الشهر</span><b class="num" id="hNet">0</b><small id="hNetS" style="font-size:12px;color:var(--mute);line-height:1.4"></small></div>
+      <div class="strip"><span id="hNetL">صافي الشهر</span><b class="num" id="hNet">0</b></div>
     </div>
   </div>
   <div class="card" id="accCard">
@@ -1174,7 +1174,7 @@ function rHome(){
  $('#hYear').textContent=fmt(tot(L,'e',y+'-01-01',T));
  $('#hInc').textContent=fmt(mI);
  const mS=savedIn(L,ms,me_);$('#hSave').textContent=fmt(mS);
- const net=mI-tot(L,'e',ms,me_)-mS;const hn=$('#hNet'),mEt=tot(L,'e',ms,me_);hn.textContent='\u2066'+(net>0?'+':net<0?'−':'')+fmt(Math.abs(net))+'\u2069';hn.classList.toggle('neg',net<0);hn.classList.toggle('pos',net>0);$('#hNetL').textContent=_t("صافي الشهر");$('#hNetS').innerHTML=esc(_t("دخل {0} − صرف {1}",fmt(mI),fmt(mEt)))+(mS?' '+esc(_t("− ادخار {0}",fmt(mS))):'')+(mEt>0&&mI<mEt*.2?`<br><a href="#" id="hNetInc" style="color:inherit">${esc(_t("سجّل راتبك كدخل حتى يصير الرقم دقيق"))}</a>`:'');
+ const net=mI-tot(L,'e',ms,me_)-mS;const hn=$('#hNet');hn.textContent=fmt(Math.abs(net));hn.classList.toggle('neg',net<0);hn.classList.toggle('pos',net>0);$('#hNetL').textContent=_t("صافي الشهر");
  // accounts
  const bal=balances();let tb=0;
  $('#accs').innerHTML=accs().map(a=>{tb+=bal[a.id];return`<button class="ac" data-acc="${esc(a.id)}"><span>${esc(a.n)}</span><b class="num ${bal[a.id]<0?'neg':''}">${esc(fmt(bal[a.id]))}</b><small>${esc(kName(a.k))}</small></button>`}).join('');
@@ -1855,7 +1855,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=25;
+const APP_V=26;
 const UPD_BASE='__UPDATE_BASE__';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
@@ -1938,7 +1938,6 @@ document.addEventListener('click',async e=>{
  if(el.id==='iAI'){impAI();return}
  if(el.id==='iAIcols'){impAIcols();return}
  if(el.id==='updNow'||el.id==='apkGet'){checkUpdate(true);return}
- if(el.id==='hNetInc'){e.preventDefault();openSheet(null,'i');return}
  if(el.id==='updReset'){updReset();return}
  if(ds.remDel!=null){const r=RM();r.times.splice(+ds.remDel,1);if(!r.times.length)r.on=false;saveSet();render();return}
  if(el.id==='remAdd'){const r=RM();if(r.times.length<4){r.times.push(r.times.includes('13:00')?'18:00':'13:00');r.times.sort();saveSet();render()}return}
