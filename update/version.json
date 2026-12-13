@@ -1,9 +1,9 @@
 {
- "v": 22,
+ "v": 23,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "تنبيه عند اختيار فئة Saving كمصروف، تأكيد قبل ما يصير رصيد الحساب بالسالب، ووضوح خانة المتبقي من الدخل",
+ "notes": "ترتيب خانة المبلغ: الرقم بالنص وما يلصق بالحافة",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "00ca3639c164a908f0e82e542113928212c906a13b61d32ab5272fbad21e55a3"
+   "h": "475296d4683e28d0fccb39cdb0149506f0323f552da0312d640b4e50b6113dc7"
   },
   {
    "p": "lib/chart.umd.js",

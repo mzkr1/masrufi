@@ -176,7 +176,11 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .sh .hd{display:flex;align-items:center;gap:8px}
 .sh .hd h2{flex:1}
 .amt{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:4px}
-.amt input{border:0;font:700 40px/1.1 var(--num);text-align:center;background:none;min-height:56px;padding:0}
+.amt input{border:0;font:700 40px/1.1 var(--num);text-align:center;background:none;min-height:56px;padding:0 12px;flex:1;min-width:0;width:auto;direction:ltr}
+#fAmt{text-align:center}
+.amt input:focus{box-shadow:none;border-color:transparent}
+.amt:focus-within{border-bottom-color:var(--br)}
+.amt span{flex:none}
 .amt span{color:var(--mute);font-weight:600}
 .amt.e input{color:var(--ink)}.amt.i input{color:var(--inc)}
 .calc{font-size:13px;color:var(--mute);text-align:center;min-height:18px;margin-top:-8px}
@@ -1522,7 +1526,7 @@ function fType(){
   const ga=goalAc(GS);if(F.edit&&isSave(F.edit)&&!F.edinit){F.edinit=1;const a_=F.edit.ac||'__goal',t_=F.edit.to||'__goal';if(has(acS,a_))acS.value=a_;if(has(toS,t_))toS.value=t_}
   else if(GS&&!F.edit&&F.gk!==F.g+F.sd){F.gk=F.g+F.sd;const v=ga||'__goal',s_=F.sd===1?toS:acS;if(has(s_,v))s_.value=v;if(F.sd===1&&acS.value===v){const q=[...acS.options].find(q=>q.value!==v&&acOf(q.value)?.k!=='save');if(q)acS.value=q.value}}}
 }
-function updCalc(){const v=$('#fAmt').value,r=calc(v),el=$('#fCalc');if(!v){el.textContent=_t("يمكنك كتابة عملية حسابية مثل 2500+750");return}el.textContent=isNaN(r)||r==null?_t("المبلغ غير صحيح"):/[+\-*/×÷]/.test(toLatin(v).replace(/^-/,''))?'= '+money(r):money(r)}
+function updCalc(){const v=$('#fAmt').value,r=calc(v),el=$('#fCalc');$('#fAmt').style.fontSize=v.length>14?'26px':v.length>10?'32px':'';if(!v){el.textContent=_t("يمكنك كتابة عملية حسابية مثل 2500+750");return}el.textContent=isNaN(r)||r==null?_t("المبلغ غير صحيح"):/[+\-*/×÷]/.test(toLatin(v).replace(/^-/,''))?'= '+money(r):money(r)}
 function budCheck(t,old){
  if(!t||t.t!=='e'||(S.set.rem&&S.set.rem.bud===false))return;const mk=t.d.slice(0,7);if(mk!==today().slice(0,7))return;
  const L=all(),same=o=>o&&o.t==='e'&&o.d.slice(0,7)===mk,out=[];
@@ -1856,7 +1860,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=22;
+const APP_V=23;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
