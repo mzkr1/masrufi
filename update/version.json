@@ -1,9 +1,9 @@
 {
- "v": 24,
+ "v": 25,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "عرض تحديث التطبيق 1.6 لأيقونات الألوان الجديدة",
+ "notes": "خانة «صافي الشهر» أوضح: تبين الدخل والصرف",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "a0355871091bf43bf7d2d8a642cea27e996b6e8998ac79e976560c34efa4d81e"
+   "h": "c4b20f5bed64717d96b581273c95e3588296a4091bba3be5ea541af0bb60e244"
   },
   {
    "p": "lib/chart.umd.js",
