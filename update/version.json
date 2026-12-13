@@ -1,9 +1,9 @@
 {
- "v": 14,
+ "v": 15,
  "native": 5,
  "apkCode": 6,
  "apk": "masrufi.apk",
- "notes": "Goals tab: goals, borrowed and lent cards; deposit to goals from any account",
+ "notes": "الجديدة فوك + ربط المصاريف بالأهداف",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3ed7474f6da3ca613885e8f950926fd3ec26618eb362ad3fb23d526f9fea03fb"
+   "h": "fdef5ec86c82df152e470dcfc83e95042092ee7dc1a1c96a64ff5be242fab665"
   },
   {
    "p": "lib/chart.umd.js",
