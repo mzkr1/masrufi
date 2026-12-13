@@ -1,9 +1,9 @@
 {
- "v": 27,
+ "v": 28,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "الإنكليزي صار من اليسار لليمين بالكامل",
+ "notes": "توسيط المبلغ وتجميل أزرار الحفظ",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "5e6b421c6f6a75d11d1509b7c3bedd4d9d754302ac0ab948f219d561ea270c8e"
+   "h": "27bb537618ea7b32f6301cb3ed54492112a4667dc3414b1f99edf95875227b33"
   },
   {
    "p": "lib/chart.umd.js",
