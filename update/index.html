@@ -1028,7 +1028,7 @@ function goalSpent(g){let v=0;for(const x of all())if(x.g===g.id&&x.t==='e')v+=x
 function ensureSaveAc(){let A=saveAcs()[0];if(!A){A={id:'a'+newId(),n:_t("الادخار"),k:'save',open:0};S.set.accounts.push(A);saveSet()}return A.id}
 const sym=()=>{const c=CURS.find(c=>c[0]===S.set.cur);return !c?S.set.cur:RTL||/^[^\u0600-\u06FF]+$/.test(c[2])?c[2]:c[0]};
 let NF=null,NFd='';
-const fmt=v=>{if(NFd!==S.set.digits){NFd=S.set.digits;NF=new Intl.NumberFormat(NFd==='ar'?'ar-EG':'en-US',{maximumFractionDigits:2})}return NF.format(Math.round(v*100)/100)};
+const fmt=v=>{if(NFd!==S.set.digits){NFd=S.set.digits;NF=new Intl.NumberFormat(NFd==='ar'?'ar-EG':'en-US',{maximumFractionDigits:0})}return NF.format(Math.round(v)||0)};
 const money=v=>fmt(v)+' '+sym();
 const rnd=v=>Math.abs(v)>=100?Math.round(v):v;
 const tot=(L,t,a,b)=>{let s=0;for(const x of L)if(x.t===t&&x.d>=a&&x.d<=b)s+=x.a;return s};
@@ -1864,7 +1864,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=30;
+const APP_V=31;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;

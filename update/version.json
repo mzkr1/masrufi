@@ -1,9 +1,9 @@
 {
- "v": 30,
+ "v": 31,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "إلغاء اقتراحات الملاحظة",
+ "notes": "إخفاء الكسور العشرية من الأرقام المعروضة",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3be64323307d4944fb81b97e53cbf86c50739b6666c3d58138a83cf3e8ee55c4"
+   "h": "3cb3acb1a2e569738d96907034ec87b2dd8bf74fed9511e7c2b154ace1d17ae5"
   },
   {
    "p": "lib/chart.umd.js",
