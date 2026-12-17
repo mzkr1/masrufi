@@ -1,9 +1,9 @@
 {
- "v": 32,
+ "v": 33,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "الأهداف: صرفت عليه / مدّخر بيه",
+ "notes": "اختيار الهدف بشاشة المصروف",
  "files": [
   {
    "p": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "1a304c048328fec6ba024464497fb4d709a3f00a4d0bad4ed048738961243995"
+   "h": "f65dc39000de6519e82b00838dfb757cfc11b58fe8dd4bc0ab684ab082ae8372"
   },
   {
    "p": "lib/chart.umd.js",

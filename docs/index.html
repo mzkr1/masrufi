@@ -757,6 +757,7 @@ html.xl .read .big span{margin-inline-start:0;margin-left:6px}html.xl .chips but
     <div class="amt e" id="amtBox"><input id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="المبلغ"><span id="fCur"></span></div>
     <div class="calc num" id="fCalc">يمكنك كتابة عملية حسابية مثل 2500+750</div>
     <div class="cdd" id="fCatW"><button type="button" class="cddb" id="fCatBtn" aria-expanded="false" aria-controls="fCatL"></button><div class="cddl" id="fCatL" hidden><input class="cddq" id="fCatQ" placeholder="ابحث عن فئة" aria-label="ابحث عن فئة" autocomplete="off"><div id="fCats" role="listbox" aria-label="الفئة"></div><button type="button" class="cddn" id="fCatNew">＋ فئة جديدة</button></div></div>
+    <label class="f" id="fGoalW" hidden>الهدف<select id="fGoal"></select></label>
     <div class="g2">
       <label class="f">التاريخ<input type="date" id="fDate"></label>
       <label class="f"><span id="fAcL">الحساب</span><select id="fAc"></select></label>
@@ -764,7 +765,6 @@ html.xl .read .big span{margin-inline-start:0;margin-left:6px}html.xl .chips but
     <div class="g2" id="fTrW" hidden>
       <label class="f"><span id="fToL">إلى حساب</span><select id="fTo"></select></label>
       <label class="f" id="fFeeW">رسوم التحويل (اختياري)<input id="fFee" inputmode="decimal" class="num" placeholder="0"></label>
-      <label class="f" id="fGoalW" hidden>الهدف<select id="fGoal"></select></label>
     </div>
     <div class="chips" id="fDays"><button type="button" data-d="0">اليوم</button><button type="button" data-d="1">أمس</button><button type="button" data-d="2">قبل يومين</button></div>
     <label class="f">ملاحظة<input id="fNote" autocomplete="off" maxlength="120" placeholder="مثال: غداء مع الأصدقاء"></label>
@@ -1527,14 +1527,14 @@ function fType(){
  const ord=[...cs].sort((a,b)=>(use[b.id]||0)-(use[a.id]||0));
  $('#fCats').innerHTML=ord.map(c=>`<button type="button" role="option" data-c="${esc(c.id)}" aria-selected="${c.id===F.c}">${ceHtml(c.id)}<span>${esc(c.n)}</span></button>`).join('');cddPaint();cddOpen(false);
  $('#fRecW').hidden=!!F.edit||F.t!=='e';
- const x=F.t==='x'||F.t==='s',sv=F.t==='s';$('#fCatW').hidden=x;$('#fTrW').hidden=!x;$('#fSDir').hidden=!sv;const ex=F.t==='e'&&S.set.goals.length>0;$('#fGoalW').hidden=!(sv||ex);$('#fFeeW').hidden=sv;
+ const x=F.t==='x'||F.t==='s',sv=F.t==='s';$('#fCatW').hidden=x;$('#fTrW').hidden=!x;$('#fSDir').hidden=!sv;const ex=F.t==='e'&&S.set.goals.some(g=>g.id===F.g||goalSaved(g)<g.target);$('#fGoalW').hidden=!(sv||ex);$('#fFeeW').hidden=sv;
  document.querySelectorAll('#fSDir button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===F.sd));
  $('#fAcL').textContent=x?_t("من حساب"):_t("الحساب");$('#fToL').textContent=_t("إلى حساب");
  const o=l=>l.map(a=>`<option value="${esc(a.id)}">${esc(a.n)}</option>`).join(''),acS=$('#fAc'),toS=$('#fTo'),pa=acS.value,pt=toS.value,ns=accs().filter(a=>a.k!=='save'),sa=saveAcs(),nsl=ns.length?ns:accs();
  const GS=(sv||ex)&&S.set.goals.find(g=>g.id===F.g),GO=GS?`<option value="__goal">${esc(_t("رصيد الهدف"))}</option>`:'',NEWS=sa.length||GS?'':`<option value="__new">${_t("الادخار (جديد)")}</option>`;
  if(sv){acS.innerHTML=F.sd===1?o(accs()):GO+o(sa)+(GS?o(accs().filter(a=>a.k!=='save')):'');toS.innerHTML=F.sd===1?GO+o(sa)+NEWS:o(accs())}else{acS.innerHTML=o(accs())+(ex&&GS&&!goalAc(GS)?GO:'');toS.innerHTML=o(accs())}
  const has=(s_,v)=>[...s_.options].some(q=>q.value===v);if(has(acS,pa))acS.value=pa;if(has(toS,pt)&&pt!==acS.value)toS.value=pt;else{const q=[...toS.options].find(q=>q.value!==acS.value);if(q)toS.value=q.value}
- if(sv||ex){$('#fGoal').innerHTML=`<option value="">${_t("بدون هدف")}</option>`+S.set.goals.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');$('#fGoal').value=S.set.goals.some(g=>g.id===F.g)?F.g:''}
+ if(sv||ex){$('#fGoal').innerHTML=`<option value="">${_t("بدون هدف")}</option>`+S.set.goals.filter(g=>g.id===F.g||goalSaved(g)<g.target).map(g=>`<option value="${esc(g.id)}">${esc(goalEm(g)+' '+g.name)}</option>`).join('');$('#fGoal').value=S.set.goals.some(g=>g.id===F.g)?F.g:''}
  if(ex&&GS&&F.gx){F.gx=0;const v=goalAc(GS)||(goalBal(GS)>0?'__goal':'');if(v&&has(acS,v))acS.value=v}
  if(ex&&F.edit&&F.edit.t==='e'&&!F.edinit){F.edinit=1;if(F.edit.gf&&!F.edit.ac&&has(acS,'__goal'))acS.value='__goal'}
  if(sv){
@@ -1875,7 +1875,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=32;
+const APP_V=33;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
