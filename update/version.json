@@ -1,9 +1,9 @@
 {
- "v": 34,
+ "v": 36,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "شكل جديد: ألوان السماء والغابة وليل وردي، وأزرار سريعة للحساب والهدف والتاريخ",
+ "notes": "الهدف والحساب رجعوا قوائم، والشريط السفلي ما يبين المحتوى من تحته",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "999b28a7fb8bcd86d75726b9176a11e5955c5fc215321712da6159f893e9ea1e"
+   "h": "30a739d7f7aabab505cf88cc9b1133f2faa152d7dc8c19412446936792cd500e"
   },
   {
    "p": "lib/chart.umd.js",

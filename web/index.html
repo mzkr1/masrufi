@@ -520,19 +520,18 @@ html.xl .read .big span{margin-inline-start:0;margin-left:6px}html.xl .chips but
 :root[data-skin=sky] .read{background:radial-gradient(110% 90% at 100% 0%,#bfe8ff55 0%,transparent 55%),linear-gradient(150deg,#1565c0 0%,#1f7fd1 50%,#4fb3e8 100%)}
 .tabs{inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 14px 34px -12px #0009}
 .fab{bottom:calc(96px + env(safe-area-inset-bottom))}
+body::after{content:"";position:fixed;inset-inline:0;bottom:0;height:calc(92px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) calc(28px + env(safe-area-inset-bottom)),color-mix(in srgb,var(--bg) 85%,transparent) calc(56px + env(safe-area-inset-bottom)),transparent);z-index:5;pointer-events:none}
+body.selmode::after{display:none}
 .txs{gap:6px}
 .txw{border-top:0;border-radius:16px}
 .txw>.tx{background:var(--soft);border-radius:16px;padding:10px 12px;min-height:60px}
-.fx{display:grid;gap:6px;font-size:14px;color:var(--mute);position:relative}
-.fgr{display:grid;gap:14px}
-select.vh{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
-.hs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}
-.hs::-webkit-scrollbar{display:none}
-.hc,#fDays button{flex:none;min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
-.hc[aria-pressed=true],#form #fDays button[aria-pressed=true]{border-color:var(--br);background:color-mix(in srgb,var(--br) 16%,var(--card));color:var(--ink);font-weight:700}
-.hc:active{transform:scale(.96)}
-.drow{align-items:center}.drow #fDays{flex-wrap:nowrap;flex:none}
-.drow input{flex:1 0 150px;min-height:44px;border-radius:14px;width:auto}
+#form select,#form input[type=date]{min-height:54px;border-radius:14px;font-size:16px;font-weight:500;color:var(--ink)}
+#form select{appearance:none;-webkit-appearance:none;padding-inline:14px 40px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%238a8f99' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/16px;text-overflow:ellipsis}
+html[dir=rtl] #form select{background-position:left 14px center}
+#form label.f{gap:6px}
+#fDays{gap:8px}
+#fDays button{flex:none;min-height:42px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
+#form #fDays button[aria-pressed=true]{border-color:var(--br);background:color-mix(in srgb,var(--br) 16%,var(--card));color:var(--ink);font-weight:700}
 #form .acts{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:3;margin:4px -16px calc(-16px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -12px 18px -16px #000a}
 </style>
 </head>
@@ -780,13 +779,16 @@ select.vh{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;min-
     <div class="amt e" id="amtBox"><input id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="المبلغ"><span id="fCur"></span></div>
     <div class="calc num" id="fCalc">يمكنك كتابة عملية حسابية مثل 2500+750</div>
     <div class="cdd" id="fCatW"><button type="button" class="cddb" id="fCatBtn" aria-expanded="false" aria-controls="fCatL"></button><div class="cddl" id="fCatL" hidden><input class="cddq" id="fCatQ" placeholder="ابحث عن فئة" aria-label="ابحث عن فئة" autocomplete="off"><div id="fCats" role="listbox" aria-label="الفئة"></div><button type="button" class="cddn" id="fCatNew">＋ فئة جديدة</button></div></div>
-    <div class="fx" id="fGoalW" hidden><span id="fGoalL">الهدف</span><select id="fGoal" class="vh" tabindex="-1" aria-hidden="true"></select><div class="hs" data-sel="fGoal" role="group" aria-labelledby="fGoalL"></div></div>
-    <div class="fx"><span id="fAcL">الحساب</span><select id="fAc" class="vh" tabindex="-1" aria-hidden="true"></select><div class="hs" data-sel="fAc" role="group" aria-labelledby="fAcL"></div></div>
-    <div class="fgr" id="fTrW" hidden>
-      <div class="fx"><span id="fToL">إلى حساب</span><select id="fTo" class="vh" tabindex="-1" aria-hidden="true"></select><div class="hs" data-sel="fTo" role="group" aria-labelledby="fToL"></div></div>
+    <label class="f" id="fGoalW" hidden>الهدف<select id="fGoal"></select></label>
+    <div class="g2">
+      <label class="f">التاريخ<input type="date" id="fDate"></label>
+      <label class="f"><span id="fAcL">الحساب</span><select id="fAc"></select></label>
+    </div>
+    <div class="g2" id="fTrW" hidden>
+      <label class="f"><span id="fToL">إلى حساب</span><select id="fTo"></select></label>
       <label class="f" id="fFeeW">رسوم التحويل (اختياري)<input id="fFee" inputmode="decimal" class="num" placeholder="0"></label>
     </div>
-    <div class="fx"><span id="fDateL">التاريخ</span><div class="hs drow"><div class="chips" id="fDays"><button type="button" data-d="0">اليوم</button><button type="button" data-d="1">أمس</button><button type="button" data-d="2">قبل يومين</button></div><input type="date" id="fDate" aria-labelledby="fDateL"></div></div>
+    <div class="chips" id="fDays"><button type="button" data-d="0">اليوم</button><button type="button" data-d="1">أمس</button><button type="button" data-d="2">قبل يومين</button></div>
     <label class="f">ملاحظة<input id="fNote" autocomplete="off" maxlength="120" placeholder="مثال: غداء مع الأصدقاء"></label>
     
     <label class="chk" id="fRecW"><input type="checkbox" id="fRec"> كرّرها كل شهر (تُضاف للمصاريف الثابتة)</label>
@@ -1895,7 +1897,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=34;
+const APP_V=36;
 const UPD_BASE='__UPDATE_BASE__';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
@@ -2063,12 +2065,9 @@ document.addEventListener('keydown',e=>{if(!$('#lock').hidden){if(/^[0-9]$/.test
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='askOv')o.hidden=true}));
 $('#fq').addEventListener('input',e=>{S.f.q=e.target.value;S.f.n=150;rMoves()});
 
-{const VD=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value'),ID=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
- const paint=id=>{const sl=$('#'+id),c=document.querySelector('.hs[data-sel="'+id+'"]');if(!sl||!c)return;const v=VD.get.call(sl);c.innerHTML=[...sl.options].map(o=>`<button type="button" class="hc" data-hv="${esc(o.value)}" aria-pressed="${o.value===v}">${esc(o.textContent)}</button>`).join('');const on=c.querySelector('[aria-pressed=true]');if(on&&c.scrollWidth>c.clientWidth){const cr=c.getBoundingClientRect(),r=on.getBoundingClientRect();if(r.left<cr.left+16)c.scrollLeft-=cr.left+16-r.left;else if(r.right>cr.right-16)c.scrollLeft+=r.right-cr.right+16}};
- for(const id of['fGoal','fAc','fTo']){const sl=$('#'+id);Object.defineProperty(sl,'value',{configurable:true,get(){return VD.get.call(this)},set(v){VD.set.call(this,v);paint(id)}});new MutationObserver(()=>paint(id)).observe(sl,{childList:true});sl.addEventListener('change',()=>paint(id))}
+{const ID=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
  const dp=()=>{const v=ID.get.call($('#fDate'));document.querySelectorAll('#fDays button').forEach(b=>b.setAttribute('aria-pressed',String(v===addD(today(),-b.dataset.d))))};
- const fd=$('#fDate');Object.defineProperty(fd,'value',{configurable:true,get(){return ID.get.call(this)},set(v){ID.set.call(this,v);dp()}});fd.addEventListener('input',dp);fd.addEventListener('change',dp);
- $('#form').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b)return;const id=b.parentElement.dataset.sel,sl=$('#'+id);if(!sl||sl.value===b.dataset.hv)return;sl.value=b.dataset.hv;sl.dispatchEvent(new Event('change',{bubbles:true}))});}
+ const fd=$('#fDate');Object.defineProperty(fd,'value',{configurable:true,get(){return ID.get.call(this)},set(v){ID.set.call(this,v);dp()}});fd.addEventListener('input',dp);fd.addEventListener('change',dp);}
 $('#fGoal').addEventListener('change',e=>{F.g=e.target.value;fType()});
 $('#fmon').addEventListener('change',e=>{S.f.mon=e.target.value;S.f.n=150;rMoves()});
 $('#fcat').addEventListener('change',e=>{S.f.c=e.target.value;S.f.n=150;rMoves()});
