@@ -14,7 +14,7 @@ const add = (pkg, fam, sub, w, range) => {
   fs.copyFileSync(path.join(nm, '@fontsource', pkg, 'files', f), path.join(www, 'fonts', f));
   faces.push(`@font-face{font-family:'${fam}';font-style:normal;font-weight:${w};font-display:swap;src:url(fonts/${f}) format('woff2');unicode-range:${range}}`);
 };
-for (const w of [400, 500, 600, 700]) { add('ibm-plex-sans-arabic', 'IBM Plex Sans Arabic', 'arabic', w, AR); add('ibm-plex-sans-arabic', 'IBM Plex Sans Arabic', 'latin', w, LAT); }
+for (const w of [400, 500, 600, 700]) { add('readex-pro', 'Readex Pro', 'arabic', w, AR); add('readex-pro', 'Readex Pro', 'latin', w, LAT); }
 for (const w of [500, 600, 700]) add('inter-tight', 'Inter Tight', 'latin', w, LAT);
 fs.writeFileSync(path.join(www, 'fonts.css'), faces.join('\n') + '\n');
 let html = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
