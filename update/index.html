@@ -1209,7 +1209,7 @@ function rHome(){
  $('#hDelta').innerHTML=dl;
  const B=+S.set.budget||0;
  if(B>0){const p=mE/B*100,left=B-mE,days=D-d+1;$('#hBud').innerHTML=`<div class="meter${p>100?' over':''}"><i style="width:${Math.min(100,p)}%"></i></div><div class="bud" style="margin-top:6px"><span>${p>100?(_t("تجاوزت الميزانية بـ")+" ")+esc(money(-left)):(_t("متبقٍ")+" ")+esc(money(left))}</span><span>${left>0?(_t("يمكنك صرف")+" ")+esc(money(rnd(left/days)))+(" "+_t("يومياً")):''}</span></div>`}
- else $('#hBud').innerHTML=`<a href="#plan" style="color:#d5dbe0;font-size:14px">${_t("حدّد ميزانية شهرية لمتابعة المتبقي ←")}</a>`;
+ else $('#hBud').innerHTML='';$('#hBud').hidden=!(B>0);
  $('#hToday').textContent=fmt(tot(L,'e',T,T));
  $('#hWeek').textContent=fmt(tot(L,'e',ws,T));
  $('#hYear').textContent=fmt(tot(L,'e',y+'-01-01',T));
@@ -1896,7 +1896,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=37;
+const APP_V=38;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;

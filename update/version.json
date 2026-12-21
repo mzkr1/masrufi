@@ -1,9 +1,9 @@
 {
- "v": 37,
+ "v": 38,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "الحساب صار مكان الهدف، والهدف يم التاريخ",
+ "notes": "شلت رابط الميزانية من الرئيسية",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "225f892d838cc2395367a48c149cfa1b9403302a32fa1c65fba316a4d0d9cb6b"
+   "h": "42f9c4905d312ddd1a1df92ec4c9bdc062ffccbcdad66a9bcb75fda13f4e1799"
   },
   {
    "p": "lib/chart.umd.js",
