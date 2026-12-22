@@ -1,9 +1,9 @@
 {
- "v": 38,
+ "v": 39,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "شلت رابط الميزانية من الرئيسية",
+ "notes": "ستة ألوان جديدة للتطبيق، وكتابة أوضح ببطاقات الأهداف وزر تنزيل الإكسل",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "42f9c4905d312ddd1a1df92ec4c9bdc062ffccbcdad66a9bcb75fda13f4e1799"
+   "h": "f7c0af06b7b2253077d85d4d32a0e18a429b7f32d17a51a66b70406029225baa"
   },
   {
    "p": "lib/chart.umd.js",
