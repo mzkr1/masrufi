@@ -1,9 +1,9 @@
 {
- "v": 39,
+ "v": 40,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "ستة ألوان جديدة للتطبيق، وكتابة أوضح ببطاقات الأهداف وزر تنزيل الإكسل",
+ "notes": "شلت كتابة «محفوظ على هذا الجهاز» من فوق",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "f7c0af06b7b2253077d85d4d32a0e18a429b7f32d17a51a66b70406029225baa"
+   "h": "a9466786f3e27cb7acedf0c88a8aa21f6e0cfefef2a1f2ce4a426ab86e583de5"
   },
   {
    "p": "lib/chart.umd.js",

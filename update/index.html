@@ -32,7 +32,7 @@ small{font-size:13px;color:var(--mute)}
 /* top */
 .top{background:var(--hero);color:var(--heroink);padding:calc(10px + var(--safe-area-inset-top,env(safe-area-inset-top))) 16px 10px;position:sticky;top:0;z-index:5}
 .top>div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.top h1{font-size:22px;font-weight:700;letter-spacing:0}
+.top h1{font-size:22px;font-weight:700;letter-spacing:0;margin-inline-end:auto}
 .top .mark{width:12px;height:12px;background:#e8251a;border-radius:3px}
 .top .st{margin-inline-start:auto;font-size:13px;color:#b9c1c8;display:flex;align-items:center;gap:6px}
 .top .st i{width:8px;height:8px;border-radius:50%;background:#8b949c}
@@ -593,7 +593,7 @@ html[dir=rtl][data-skin=moon] .read::after{box-shadow:10px 38px 0 -.5px #fff,34p
 </style>
 </head>
 <body>
-<header class="top"><div><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg0,#3EE0A8)"/><stop offset="1" style="stop-color:var(--lg1,#0E9F70)"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE57A"/><stop offset="1" stop-color="#F2B705"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lg2,#127F5C)"/><stop offset="1" style="stop-color:var(--lg3,#0B3D2E)"/></linearGradient><linearGradient id="lgK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg4,#5BEDB8)"/><stop offset="1" style="stop-color:var(--lg5,#12B886)"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#lgB)"/><rect x="270" y="250" width="380" height="240" rx="36" fill="#fff" opacity=".92" transform="rotate(-8 460 370)"/><g class="coin"><circle cx="640" cy="330" r="118" fill="url(#lgC)" stroke="#E0A400" stroke-width="14"/><rect x="622" y="282" width="36" height="96" rx="18" fill="#E0A400"/></g><rect x="200" y="400" width="624" height="440" rx="84" fill="url(#lgW)"/><rect x="232" y="420" width="560" height="22" rx="11" fill="#fff" opacity=".16"/><rect x="636" y="540" width="236" height="160" rx="62" fill="url(#lgK)"/><circle cx="716" cy="620" r="36" fill="#F2B705"/></svg><h1>Masrufi</h1><span class="st" id="st"><i></i><span>جارٍ التحميل…</span></span><button class="gear" id="lockNow" hidden aria-label="قفل التطبيق الآن"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><a class="gear" href="#prefs" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></header>
+<header class="top"><div><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg0,#3EE0A8)"/><stop offset="1" style="stop-color:var(--lg1,#0E9F70)"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE57A"/><stop offset="1" stop-color="#F2B705"/></linearGradient><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lg2,#127F5C)"/><stop offset="1" style="stop-color:var(--lg3,#0B3D2E)"/></linearGradient><linearGradient id="lgK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg4,#5BEDB8)"/><stop offset="1" style="stop-color:var(--lg5,#12B886)"/></linearGradient></defs><rect width="1024" height="1024" rx="228" fill="url(#lgB)"/><rect x="270" y="250" width="380" height="240" rx="36" fill="#fff" opacity=".92" transform="rotate(-8 460 370)"/><g class="coin"><circle cx="640" cy="330" r="118" fill="url(#lgC)" stroke="#E0A400" stroke-width="14"/><rect x="622" y="282" width="36" height="96" rx="18" fill="#E0A400"/></g><rect x="200" y="400" width="624" height="440" rx="84" fill="url(#lgW)"/><rect x="232" y="420" width="560" height="22" rx="11" fill="#fff" opacity=".16"/><rect x="636" y="540" width="236" height="160" rx="62" fill="url(#lgK)"/><circle cx="716" cy="620" r="36" fill="#F2B705"/></svg><h1>Masrufi</h1><span class="st" id="st" hidden><i></i><span>جارٍ التحميل…</span></span><button class="gear" id="lockNow" hidden aria-label="قفل التطبيق الآن"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><a class="gear" href="#prefs" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></header>
 
 <main>
 <p class="load" id="loading">جارٍ تحميل بياناتك…</p>
@@ -1169,7 +1169,7 @@ function commit(tc){ALL=null;tc.forEach(saveMonth);render()}
 function putTx(t,old){const tc=new Set();place(t,old,tc);commit(tc)}
 const feeOf=t=>t&&t.t==='x'?all().find(x=>x.id===t.id+'f')||null:null;
 
-function status(on,txt){const st=$('#st');st.classList.toggle('on',on);st.lastElementChild.textContent=txt}
+function status(on,txt){const st=$('#st');st.hidden=!txt;st.classList.toggle('on',on);st.lastElementChild.textContent=txt}
 /* imported rows once carried future timestamps, which pushed newly added rows below them on the same day */
 function fixTs(){const lim=Date.now()+60000,td=today(),bad=[];for(const k in S.months)for(const x of S.months[k])if((x.ts||0)>lim&&x.d<=td)bad.push([k,x]);if(!bad.length)return;const m0=Math.min(...bad.map(b=>b[1].ts)),tk=new Set();for(const[k,x]of bad){x.ts=Date.parse(x.d+'T00:00:00')+Math.min(x.ts-m0,3600000);tk.add(k)}ALL=null;tk.forEach(saveMonth)}
 function becomeReady(){if(S.ready)return;S.ready=true;fixTs();$('#loading').hidden=true;$('#fab').hidden=false;let lc=0;try{lc=+sessionStorage.getItem('masrufi.langChanged')||0;sessionStorage.removeItem('masrufi.langChanged')}catch{}if(lc&&Date.now()-lc<15000){if(langDefaults()){saveSet();ALL=null}}else if(S.set.pin)lockShow('unlock');route();lib('xlsx').catch(()=>{});initAI();setTimeout(()=>checkUpdate(false),1500);nativeExtras()}
@@ -1185,7 +1185,7 @@ function syncIcon(){const P=plug('AppIcon');if(P)P.set({name:iconSync()?nSkin():
 function nativeSkins(){const A=plug('App');if(A&&A.getInfo)A.getInfo().then(i=>{if(+i.build>=7&&!NSK.includes('rose')){NSK.push(...NSK7);syncIcon();pushWidget();if(S.view==='prefs')render()}}).catch(()=>{})}
 function widgetAdd(){if(!S.ready)return;$('#sheet').hidden||closeSheet();if(S.view!=='home')location.hash='#home';setTimeout(()=>openSheet(null,'e'),80)}
 function nativeExtras(){const H=plug('HomeWidget');if(H){try{H.addListener('add',widgetAdd)}catch{}H.pending().then(r=>{if(r&&r.add)widgetAdd()}).catch(()=>{})}syncIcon();pushWidget();nativeSkins()}
-function startLocal(note){S.mode='local';lsLoad();status(false,note||_t("محفوظ على هذا الجهاز"));becomeReady();render()}
+function startLocal(note){S.mode='local';lsLoad();status(false,note||'');becomeReady();render()}
 async function start(){
  if(!window.claude||typeof window.claude.use!=='function'){startLocal();return}
  dlP=window.claude.use('downloads').catch(()=>null);
@@ -1958,7 +1958,7 @@ async function reschedNow(){const P=LNP();if(!P||!S.ready)return;
  }catch(e){console.warn('reminders',e)}}
 
 /* ---------- self-update (Android app) ---------- */
-const APP_V=39;
+const APP_V=40;
 const UPD_BASE='https://raw.githubusercontent.com/mzkr1/masrufi/main/update/';
 const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
 let updBusy=false;
