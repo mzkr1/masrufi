@@ -1,9 +1,9 @@
 {
- "v": 40,
+ "v": 41,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "شلت كتابة «محفوظ على هذا الجهاز» من فوق",
+ "notes": "إصلاح شكل تحديد العمليات: الدوائر جنب الأيقونات والشريط بمكانه",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "a9466786f3e27cb7acedf0c88a8aa21f6e0cfefef2a1f2ce4a426ab86e583de5"
+   "h": "6ac8b2f88eeda20cc6d3f0786e690b14a6ec297390422c2ad36544a9529aee68"
   },
   {
    "p": "lib/chart.umd.js",
