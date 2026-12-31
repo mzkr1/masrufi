@@ -1,9 +1,9 @@
 {
- "v": 41,
+ "v": 42,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "إصلاح شكل تحديد العمليات: الدوائر جنب الأيقونات والشريط بمكانه",
+ "notes": "كل الأهداف والديون صارت تطلع بصفحة المصروف، وشكل القوائم أحلى",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "6ac8b2f88eeda20cc6d3f0786e690b14a6ec297390422c2ad36544a9529aee68"
+   "h": "f9e5a17904029883d1c822f80f4de6c6274d531ae898f913f2ac97c7653b6d07"
   },
   {
    "p": "lib/chart.umd.js",
