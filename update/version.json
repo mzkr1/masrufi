@@ -1,9 +1,9 @@
 {
- "v": 43,
+ "v": 44,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "سطر المقارنة بالشهر اللي فات صار أوضح وأهدأ، وبيه التاريخ",
+ "notes": "ألوان التطبيق صارت قائمة منسدلة، وتكدر تجرّب أكثر من لون قبل ما تسدها",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "3ff077d9ac56dabca6f8aa684013ba39084721d81eac3d36d10adc601e741cb1"
+   "h": "26fdc0ea5a6b155d89c7904be5227e893ca81e8ff6ab9eac267c77a2e1dab0ef"
   },
   {
    "p": "lib/chart.umd.js",
