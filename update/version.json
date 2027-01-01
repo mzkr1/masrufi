@@ -1,9 +1,9 @@
 {
- "v": 42,
+ "v": 43,
  "native": 5,
  "apkCode": 7,
  "apk": "masrufi.apk",
- "notes": "كل الأهداف والديون صارت تطلع بصفحة المصروف، وشكل القوائم أحلى",
+ "notes": "سطر المقارنة بالشهر اللي فات صار أوضح وأهدأ، وبيه التاريخ",
  "files": [
   {
    "p": "fonts/inter-tight-latin-500-normal.woff2",
@@ -55,7 +55,7 @@
   },
   {
    "p": "index.html",
-   "h": "f9e5a17904029883d1c822f80f4de6c6274d531ae898f913f2ac97c7653b6d07"
+   "h": "3ff077d9ac56dabca6f8aa684013ba39084721d81eac3d36d10adc601e741cb1"
   },
   {
    "p": "lib/chart.umd.js",
